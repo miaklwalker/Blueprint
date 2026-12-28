@@ -27,6 +27,7 @@ import { LOCATIONS, LOCATION_TYPES, blinds, tagDescriptions } from "../../../mod
 import { useCardStore, useShopWindow } from "../../../modules/state/store.ts";
 import { GameCard } from "../../Rendering/cards.tsx";
 import Header from "../layout/header.tsx";
+import { useDeprecationBannerHeight } from "../layout/deprecationBanner.tsx";
 import NavBar from "../layout/navbar.tsx";
 import { Aside } from "../layout/aside.tsx";
 import Footer from "../layout/footer.tsx";
@@ -580,6 +581,7 @@ export function Blueprint() {
     const settingsOpened = useCardStore(state => state.applicationState.settingsOpen);
     const outputOpened = useCardStore(state => state.applicationState.asideOpen);
     const download = useDownloadSeedResults()
+    const bannerHeight = useDeprecationBannerHeight()
     useEffect(() => {
         if(typeof window !== 'undefined' && !!download) {
             window.saveSeedDebug = download
@@ -588,7 +590,7 @@ export function Blueprint() {
 
     return (
         <AppShell
-            header={{ height: { base: 60, md: 70, lg: 80 } }}
+            header={{ height: { base: 60 + bannerHeight, md: 70 + bannerHeight, lg: 80 + bannerHeight } }}
             aside={{
                 width: { base: '100%', md: 400, lg: 550 },
                 breakpoint: 'md',

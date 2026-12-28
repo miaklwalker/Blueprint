@@ -6,6 +6,7 @@ import {useCardStore} from "../../../modules/state/store.ts";
 import SearchSeedInput from "../../searchInput.tsx";
 import {GaEvent} from "../../../modules/useGA.ts";
 import {themeNames, useBlueprintTheme} from "../../../modules/state/themeProvider.tsx";
+import DeprecationBanner from "./deprecationBanner.tsx";
 
 export default function Header() {
     const { width } = useViewportSize();
@@ -18,8 +19,9 @@ export default function Header() {
     const { colorScheme, toggleColorScheme } = useMantineColorScheme();
     const { theme: blueprintTheme, setTheme } = useBlueprintTheme();
     return (
-        <AppShell.Header>
-            <Container fluid h={'100%'}>
+        <AppShell.Header style={{ display: 'flex', flexDirection: 'column' }}>
+            <DeprecationBanner />
+            <Container fluid w={'100%'} style={{ flex: 1, minHeight: 0 }}>
                 <Group h={'100%'} justify={'space-between'}>
                     <Group flex={1}>
                         <Burger opened={settingsOpened} onClick={toggleSettings} hiddenFrom={'md'} size="sm" />
